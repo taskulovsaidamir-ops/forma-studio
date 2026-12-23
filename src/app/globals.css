@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --font-manrope: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --studio-bg: #0E1013;
+  --studio-panel: #14161A;
+  --studio-surface: #1A1D23;
+  --studio-surface-hover: #22262E;
+  --studio-border: #262A33;
+  --studio-border-strong: #343A46;
+  --studio-text: #F3F4F6;
+  --studio-muted: #9CA3AF;
+  --studio-subtle: #6B7280;
+  --studio-accent: #E85D2A;
+  --studio-accent-hover: #F26B3A;
+  --studio-accent-soft: rgba(232, 93, 42, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--studio-bg);
+  color: var(--studio-text);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Drafting table dot grid for canvas */
+.studio-drafting-table {
+  background-color: #0E1013;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Independent subtle scrollbars for 3 columns */
+.studio-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #2D323D transparent;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #2D323D;
+  border-radius: 999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3F4655;
+}
+
+/* Precision range slider for Pro Inspector */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #262A33;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #F3F4F6;
+  border: 2px solid #E85D2A;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #E85D2A;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #F3F4F6;
+  border: 2px solid #E85D2A;
+}
+
+/* Preview Canvas Site Layout Helpers */
+.fs-section {
+  position: relative;
+  overflow: hidden;
+}
+.fs-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+.fs-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.fs-inner {
+  position: relative;
+  z-index: 2;
+}
+.fs-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: var(--fs-gap, 32px);
+}
+.fs-split.is-media-left .fs-media {
+  order: -1;
+}
+.fs-split.is-stacked {
+  grid-template-columns: 1fr;
+}
+.fs-grid {
+  display: grid;
+}
+.fs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: var(--fs-justify, flex-start);
+}
+.fs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+.fs-card {
+  border: 1px solid var(--fs-border, #e5e7eb);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.fs-editable:focus {
+  outline: 1.5px dashed #E85D2A;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
